@@ -1,0 +1,5 @@
+target/
+results/*.txt
+.idea/
+*.iml
+.DS_Store

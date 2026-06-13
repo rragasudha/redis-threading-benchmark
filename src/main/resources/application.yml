@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: redis-threading-benchmark
+
+redis:
+  single:
+    host: ${REDIS_SINGLE_HOST:localhost}
+    port: 6379
+  multi:
+    host: ${REDIS_MULTI_HOST:localhost}
+    port: 6380
+
+server:
+  port: 8080

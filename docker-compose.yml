@@ -1,0 +1,36 @@
+networks:
+  benchmark-net:
+
+services:
+  redis-single:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./docker/redis-single.conf:/usr/local/etc/redis/redis.conf
+    command: redis-server /usr/local/etc/redis/redis.conf
+    networks:
+      - benchmark-net
+
+  redis-multi:
+    image: redis:7-alpine
+    ports:
+      - "6380:6380"
+    volumes:
+      - ./docker/redis-multi.conf:/usr/local/etc/redis/redis.conf
+    command: redis-server /usr/local/etc/redis/redis.conf --port 6380
+    networks:
+      - benchmark-net
+
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - REDIS_SINGLE_HOST=redis-single
+      - REDIS_MULTI_HOST=redis-multi
+    depends_on:
+      - redis-single
+      - redis-multi
+    networks:
+      - benchmark-net
